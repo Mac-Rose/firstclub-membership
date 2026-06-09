@@ -1,0 +1,54 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: firstclub-membership-service
+
+  # ---------- H2 (demo mode) ----------
+  datasource:
+    url: jdbc:h2:mem:firstclub;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+
+  # ---------- Redis caching ----------
+  # For demo without Redis, the app falls back to ConcurrentMapCacheManager
+  # via RedisConfig.java.  Set spring.data.redis.host when Redis is available.
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2000ms
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 3600000   # 1 hour in ms
+      cache-null-values: false
+
+# ---------- Async thread pool ----------
+firstclub:
+  async:
+    core-pool-size: 4
+    max-pool-size: 8
+    queue-capacity: 100
+
+logging:
+  level:
+    com.firstclub: DEBUG
+    org.springframework.cache: TRACE
