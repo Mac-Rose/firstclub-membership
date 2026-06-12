@@ -81,4 +81,3 @@ Here are the primary functional endpoints available out of the box:
   ```
 
 ---
-*Developed as part of the FirstClub Membership Program.*
